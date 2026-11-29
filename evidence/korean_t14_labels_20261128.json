@@ -1,0 +1,178 @@
+{
+  "stage": "T06-labels",
+  "run_id": "ko-patcher-t14-20261127-01",
+  "status": "generated",
+  "contract": {
+    "protocol": {
+      "version": 1,
+      "maximum_input_ids": 2048,
+      "bos_id": 1,
+      "eos_id": 2,
+      "pad_id": 3,
+      "input": "Original UTF-8 bytes plus 4, with BOS per chunk; no appended EOS or padding",
+      "chunking": "Consecutive nonoverlapping chunks of at most 2047 bytes; byte offsets, not character offsets",
+      "state": "Teacher and candidate context/online counts reset per chunk; no state carried between chunks",
+      "alignment": "H[i] from logit i-1; starts 0 and 1 forced; include virtual next-ID position n; H[0]=0 sentinel",
+      "evaluation": "Only positions 2..n inclusive; empty text rejected; no final-test access",
+      "prefix_diagnostic": "First three validation documents, first chunk only, distinct prefix lengths 64/128/256/n"
+    },
+    "config_sha256": "2ec5b45d1c5e7381ea7f6515458912f6bb180d149c0d3f1a7ba4989adcbb1eed",
+    "conversion_sha256": "00805ed1d402de791c531df2d124d47333a4199b8853516f4b01c06c85cdd441",
+    "owner_source_sha256": {
+      "blt_hf/__init__.py": "4981c134e251b71df4d0b14388007d103ca98567a13ea544e54bf532797424a8",
+      "blt_hf/attention.py": "6dc89cb026dc4415cfc275383ea6fbf75f95db72a35814993e1e85386a3fdee6",
+      "blt_hf/body_train.py": "dd6433a01611ca62b62ac70ea27014164e0e12bdd23709c9d854efe8be155cf9",
+      "blt_hf/count_sample.py": "118f5afe26e3dc0622e19c195c15b1992cac213f09a52d709482a3050cc21235",
+      "blt_hf/data_adapter.py": "61cec0f7fb4d93fd7b80e7d2841198de3aa7b69800a28c9cb03c799f64a1d0f2",
+      "blt_hf/entropy_combine.py": "a74cf983ac3b5a744317d027f0f5a073ff05c899b6a69f814dfc18c5f152d66f",
+      "blt_hf/entropy_combine_diagnose.py": "60fb9cd623a163017c7e9f1c924439b25aef1bfdc8c6c70c938f99645b784b1e",
+      "blt_hf/entropy_corpus.py": "b101a696c84b01570da1c61cf5bd340c840162a28de9154e616ef9e1d5c2aa13",
+      "blt_hf/entropy_data.py": "d04365bc4bcc440816bb2eb1919395ab48ea181e052bb6fcfef857dda7bf4d38",
+      "blt_hf/entropy_fineweb.py": "2001d15104f8e08846514f1a0b5b4b5a79e5ec2c20ba9c9028c3f884c379b8a3",
+      "blt_hf/entropy_train.py": "dc3fb5d9137a1f2c4f7524f20d33dd197b4a3b6144ac74abe0bd9bdb611eb4a7",
+      "blt_hf/fast_body.py": "afd61b11537d1b4a72942546b7b1d3e40fd9b08d4c9df5ccd38c6e6af7e636b0",
+      "blt_hf/manifest.py": "441e0e3a1e72fe37b57d8fc592dd873016463bc51df6c8d289103a2bc27560a0",
+      "blt_hf/model.py": "028ea6d9223dc76626f6571283681c017665df93bbadb4a9d1afa55a1c68a242",
+      "blt_hf/patched/__init__.py": "ca61cf5b07d487894b00924fe9c7c669a57d5ed59bb7af76603e27cd6a949af6",
+      "blt_hf/patched/modeling_blt.py": "61719aa2f0050ad4eb48eee9fbc941bd0de6f7110ccd528359cf096848302746",
+      "blt_hf/patcher_compare.py": "34a9e3a52e7af5a42f186f0ac21f8580d32c9ea48e92fe8afb2404f06bcf3296",
+      "blt_hf/patching.py": "d8414c0753f9d750ae31ca8fb6fd156c2481b3f69ecd95bae9f206b432d13ad4",
+      "blt_hf/training.py": "6135611603be7b43d3182c23ad96cdfcf03e7705d44f9caed683887e6d1585d6"
+    },
+    "teacher_patcher": {
+      "checkpoint_sha256": "7505624fb0a49eae0be22c2a97600975c0d7c95055939c34e4824cffa89fe0d9",
+      "threshold": 1.140625
+    }
+  },
+  "contract_sha256": "0b07d03f758fdc367a2d0a7e15eb9c0128c864177e07e76778d2c21e9ffb8063",
+  "splits": {
+    "train": {
+      "documents": 1074,
+      "chunks": 2494,
+      "input_ids": 4002795,
+      "positions": 4000301,
+      "boundaries": 859560,
+      "patches": 864548,
+      "patch_slots": 4005289,
+      "reused_chunks": 0,
+      "same_shape_replays": 1,
+      "manifest_sha256": "b1aa42297d8a0d6c932b457db46edb5cdf800c6ae55dd742264b7154e01a2e59",
+      "teacher_mean_patch_length": 4.632812753022389
+    },
+    "validation": {
+      "documents": 109,
+      "chunks": 304,
+      "input_ids": 510561,
+      "positions": 510257,
+      "boundaries": 120405,
+      "patches": 121013,
+      "patch_slots": 510865,
+      "reused_chunks": 0,
+      "same_shape_replays": 1,
+      "manifest_sha256": "f0e8d402e7ef9956fd748c86f939ff16d866445486b7ed659ac9f3bb20c942e3",
+      "teacher_mean_patch_length": 4.221571236148183
+    }
+  },
+  "prefix_diagnostics": [
+    {
+      "document_id": "<urn:uuid:d8b83c46-775b-4e3c-aa64-0e5ca32ee266>",
+      "prefix_input_ids": 64,
+      "full_entropy": 1.2734375,
+      "prefix_entropy": 1.265625,
+      "full_label": true,
+      "prefix_label": true
+    },
+    {
+      "document_id": "<urn:uuid:d8b83c46-775b-4e3c-aa64-0e5ca32ee266>",
+      "prefix_input_ids": 128,
+      "full_entropy": 0.00017452239990234375,
+      "prefix_entropy": 0.000179290771484375,
+      "full_label": false,
+      "prefix_label": false
+    },
+    {
+      "document_id": "<urn:uuid:d8b83c46-775b-4e3c-aa64-0e5ca32ee266>",
+      "prefix_input_ids": 256,
+      "full_entropy": 0.00848388671875,
+      "prefix_entropy": 0.00994873046875,
+      "full_label": false,
+      "prefix_label": false
+    },
+    {
+      "document_id": "<urn:uuid:d8b83c46-775b-4e3c-aa64-0e5ca32ee266>",
+      "prefix_input_ids": 2048,
+      "full_entropy": 3.125,
+      "prefix_entropy": 3.125,
+      "full_label": true,
+      "prefix_label": true
+    },
+    {
+      "document_id": "<urn:uuid:c718c00e-daac-4d9b-977b-d619fa667f82>",
+      "prefix_input_ids": 64,
+      "full_entropy": 2.953125,
+      "prefix_entropy": 2.984375,
+      "full_label": true,
+      "prefix_label": true
+    },
+    {
+      "document_id": "<urn:uuid:c718c00e-daac-4d9b-977b-d619fa667f82>",
+      "prefix_input_ids": 128,
+      "full_entropy": 0.008056640625,
+      "prefix_entropy": 0.008056640625,
+      "full_label": false,
+      "prefix_label": false
+    },
+    {
+      "document_id": "<urn:uuid:c718c00e-daac-4d9b-977b-d619fa667f82>",
+      "prefix_input_ids": 256,
+      "full_entropy": 0.005615234375,
+      "prefix_entropy": 0.005523681640625,
+      "full_label": false,
+      "prefix_label": false
+    },
+    {
+      "document_id": "<urn:uuid:c718c00e-daac-4d9b-977b-d619fa667f82>",
+      "prefix_input_ids": 2048,
+      "full_entropy": 0.609375,
+      "prefix_entropy": 0.609375,
+      "full_label": false,
+      "prefix_label": false
+    },
+    {
+      "document_id": "<urn:uuid:fc6f5151-1df7-42f1-ae67-9dfb20bc3361>",
+      "prefix_input_ids": 64,
+      "full_entropy": 2.203125,
+      "prefix_entropy": 2.21875,
+      "full_label": true,
+      "prefix_label": true
+    },
+    {
+      "document_id": "<urn:uuid:fc6f5151-1df7-42f1-ae67-9dfb20bc3361>",
+      "prefix_input_ids": 128,
+      "full_entropy": 0.01092529296875,
+      "prefix_entropy": 0.0103759765625,
+      "full_label": false,
+      "prefix_label": false
+    },
+    {
+      "document_id": "<urn:uuid:fc6f5151-1df7-42f1-ae67-9dfb20bc3361>",
+      "prefix_input_ids": 256,
+      "full_entropy": 0.1865234375,
+      "prefix_entropy": 0.197265625,
+      "full_label": false,
+      "prefix_label": false
+    },
+    {
+      "document_id": "<urn:uuid:fc6f5151-1df7-42f1-ae67-9dfb20bc3361>",
+      "prefix_input_ids": 2048,
+      "full_entropy": 0.0262451171875,
+      "prefix_entropy": 0.0262451171875,
+      "full_label": false,
+      "prefix_label": false
+    }
+  ],
+  "effective_threshold": 1.140625,
+  "peak_gpu_reserved_bytes": 1262485504,
+  "elapsed_seconds": 60.712034828960896,
+  "peak_host_rss_bytes": 2700742656
+}

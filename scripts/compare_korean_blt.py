@@ -105,6 +105,8 @@ def main():
     parser.add_argument("--patcher-checkpoint", type=Path, help="Local copy of the label teacher checkpoint")
     parser.add_argument("--max-documents", type=int, help="Pipeline check only; default is the whole test split")
     parser.add_argument("--lengths", default="256,512,1024,2048")
+    parser.add_argument("--threshold", type=float, help="Count decision threshold instead of the fitted one")
+    parser.add_argument("--timing-split", choices=("test", "validation"), default="test")
     args = parser.parse_args()
     if args.public_body == (args.body_export is not None):
         parser.error("Choose exactly one of --body-export and --public-body")
@@ -112,6 +114,8 @@ def main():
         parser.error("--public-body needs the label teacher's --patcher-checkpoint")
     if args.max_documents is not None and args.max_documents < 2:
         parser.error("--max-documents must be at least 2")
+    if args.threshold is not None and not 0 < args.threshold < 1:
+        parser.error("--threshold must lie strictly between 0 and 1")
     timing_lengths = tuple(int(value) for value in args.lengths.split(","))
     if (not timing_lengths or len(set(timing_lengths)) != len(timing_lengths) or min(timing_lengths) < 34
             or max(timing_lengths) > 2048):
@@ -168,13 +172,18 @@ def main():
     if model.config.patching_threshold != teacher["threshold"]:
         raise ValueError("Model threshold differs from the label teacher")
     _, command, library = build_native(args.output_directory / f"native-{args.stage}")
-    config, rule = CountConfig(**fitted["count_config"]), BoundaryRule(**fitted["selected_rule"])
+    effective_rule = dict(fitted["selected_rule"])
+    if args.threshold is not None:
+        effective_rule["threshold"] = args.threshold
+    config, rule = CountConfig(**fitted["count_config"]), BoundaryRule(**effective_rule)
     report = {
         "status": "running", "stage": args.stage, "started_at_utc": datetime.now(timezone.utc).isoformat(),
-        "scope": "Korean test split; trained body with its frozen entropy patcher (original) versus the frozen T14 count patcher; no cache reuse or refitting",
-        "body": body, "teacher_patcher": teacher, "rule": fitted["selected_rule"], "count_config": fitted["count_config"],
+        "scope": "Body with its frozen entropy patcher (original) versus the frozen T14 count patcher on Korean count-sample documents; no cache reuse or refitting",
+        "body": body, "teacher_patcher": teacher, "rule": effective_rule, "fitted_rule": fitted["selected_rule"],
+        "threshold_source": "fit" if args.threshold is None else "override", "count_config": fitted["count_config"],
         "split_sha256": split_sha256, "document_limit": args.max_documents,
         "timing_lengths": list(timing_lengths) if args.stage == "timing" else None,
+        "timing_split": args.timing_split if args.stage == "timing" else None,
         "sources": {str(path): file_hash(path) for path in (args.fit_report, args.label_report,
                                                              args.dataset_directory / "manifest.json")},
         "code_sha256": {str(Path(path).resolve()): file_hash(path) for path in (
@@ -287,9 +296,9 @@ def run_stage(args, report, model, fitted, config, rule, library, prohibited, ti
             report["controls"] = {"chunks": sum(len(doc["chunks"]) for doc in report["documents"]),
                                   "python_cpp_boundaries_and_logits_exact": True}
         else:
-            documents = list(evaluation_documents(args.dataset_directory, "test"))
+            documents = list(evaluation_documents(args.dataset_directory, args.timing_split))
             report.update(cases=[], protocol={
-                "inputs": "For each length, the first test document whose first chunk has that many IDs (BOS included)",
+                "inputs": f"For each length, the first {args.timing_split} document whose first chunk has that many IDs (BOS included)",
                 "kinds": {"patcher_prefill": "Patcher alone on the whole input",
                           "patcher_incremental32": "Patcher alone on 32 growing prefixes after an untimed priming call (count state reused)",
                           "model_total32": "Full model: initial prefix forward plus 32 growing-prefix forwards, last logits only"},

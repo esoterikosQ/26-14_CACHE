@@ -1,0 +1,50 @@
+{
+  "format": "phdq_count_lmdb_v1",
+  "status": "complete",
+  "config": {
+    "max_context": 8,
+    "window": null,
+    "alpha": 1.0,
+    "kappa": 1.0,
+    "suffix_decay": 1.0,
+    "online_weight": 1.0,
+    "vocab_size": 260,
+    "eos_id": 2,
+    "pad_id": 3
+  },
+  "source_report_sha256": "487f1d620ebe779f82b1bdd8e9c7c8591c21f677d2efa44c1209e5a52ef40aa3",
+  "source_manifest_sha256": "d1bd0b49074b0dfeb176fa69faca5b6642e35e07872e8f2e2eef1c13ec0cb620",
+  "source_manifest_encoding": "json_compact",
+  "source_blocks": 2000,
+  "selected_blocks": 2000,
+  "complete_source": true,
+  "completed_blocks": 2000,
+  "input_rows": 28112492533,
+  "source_utf8_bytes": 50000002259,
+  "lmdb_version": "2.3.0",
+  "completed_input_rows": 28112492533,
+  "current_block_rows": 0,
+  "contexts": 1671680542,
+  "map_size_bytes": 206158430208,
+  "backend_code_sha256": "2964c9c07df0c7e35ef09bf1036b28d3efc6c9e76ad4f62926705e312a4f9842",
+  "elapsed_seconds": 5712.734739491716,
+  "session_elapsed_seconds": 5712.734740111977,
+  "limits": {
+    "min_free_bytes": 32212254720,
+    "max_output_bytes": 171798691840,
+    "max_rss_bytes": 51539607552
+  },
+  "builder": {
+    "name": "native_range_passes_v1",
+    "code_sha256": {
+      "python": "2964c9c07df0c7e35ef09bf1036b28d3efc6c9e76ad4f62926705e312a4f9842",
+      "cpp": "d71136e356c00468d490001c93965056c9a67cdfb2af80145ef5209235e84bef",
+      "library": "1862452d8fdc923fbebbd10bf7f6394728019fcd0c1487f4e6f229e9bf465309"
+    },
+    "threads": 22,
+    "passes": 6,
+    "sample_modulus": 1024,
+    "row_entry_order": "ascending token id"
+  },
+  "data_bytes": 76679102464
+}

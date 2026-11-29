@@ -1,0 +1,1673 @@
+{
+  "status": "completed",
+  "stage": "timing",
+  "started_at_utc": "2026-11-29T11:11:45.758564+00:00",
+  "scope": "Body with its frozen entropy patcher (original) versus the frozen T14 count patcher on Korean count-sample documents; no cache reuse or refitting",
+  "body": {
+    "kind": "public",
+    "model_safetensors_sha256": "4b6115bd01f6793b4a3afb6734f16b7204e841cb9248e23cd79b67ef01fff061",
+    "patcher_checkpoint": "/home/itcmaster/projects/blt-cache/artifacts/korean_entropy/ko-entropy-h200-20261107-01/final-00137500.pt"
+  },
+  "teacher_patcher": {
+    "checkpoint_sha256": "7505624fb0a49eae0be22c2a97600975c0d7c95055939c34e4824cffa89fe0d9",
+    "threshold": 1.140625
+  },
+  "rule": {
+    "coefficients": [
+      -3.364086409743696,
+      0.0,
+      0.0,
+      1.932613068283258,
+      0.12657533172530847
+    ],
+    "mean_patch_length": 4.632812753022389,
+    "threshold": 0.21875
+  },
+  "fitted_rule": {
+    "coefficients": [
+      -3.364086409743696,
+      0.0,
+      0.0,
+      1.932613068283258,
+      0.12657533172530847
+    ],
+    "mean_patch_length": 4.632812753022389,
+    "threshold": 0.21875
+  },
+  "threshold_source": "override",
+  "count_config": {
+    "max_context": 8,
+    "window": null,
+    "alpha": 1.0,
+    "kappa": 1.0,
+    "suffix_decay": 1.0,
+    "online_weight": 1.0,
+    "vocab_size": 260,
+    "eos_id": 2,
+    "pad_id": 3
+  },
+  "split_sha256": {
+    "train": "b2e258fd4150acc3f00a9c059e339f8eed2bb79ef597b59958301bb0768e9f1a",
+    "validation": "28ca4846ef6eb496580074f11856361a148afff9d0cb63dc04513c60f75eb09c",
+    "test": "21afe34cfe23d24ac978822af9fabff8c532f5c15cb00a357d264bc6485fdeda"
+  },
+  "document_limit": null,
+  "timing_lengths": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "timing_split": "validation",
+  "sources": {
+    "/home/itcmaster/projects/blt-cache/runs/ko-patcher-t14-20261127-01/fit/report.json": "3772f0eb7b1ef611484f87153685b8408ecb78b4b01c1610dbb3a5a9833c1ac1",
+    "/home/itcmaster/projects/blt-cache/runs/ko-patcher-t14-20261127-01/label_generation.json": "6c2d8bf17fe2b6b7430b5ac1923407ad699ee3fab588ede8354b13b76242f990",
+    "/home/itcmaster/projects/blt-cache/datasets/ko-count-sample-20261127-01/manifest.json": "0bc1de070a8b9e3aef1610ddb268cd9cbc38bfc539e56501a36d20dbe2a780f1"
+  },
+  "code_sha256": {
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/scripts/compare_korean_blt.py": "070608c1d6f0d796b7b95e05478b9718feaf5d712821cc63e895d488e62ab109",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/src/phdq_blt_cache/blt_patcher.py": "cfdb2cfd6e1c400ba9095804fc0df3334fb13b56270d0076a9bad568dc0c5201",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/src/phdq_blt_cache/count_patcher.py": "2518c5593f858d86a7db8b1a4824583e71a2ca89ad0a9a152451346b525e6d6d",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/src/phdq_blt_cache/lmdb_counts.py": "eab967704f6c21826a8ce246edc2d1baf47041d63d2149524bb1d96e680754aa",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/scripts/benchmark_cpp_count_patcher.py": "8592634091daaf46e8babfba6d4aa4bb421b105a838e9d1032419cf91cc290f5",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/scripts/compare_blt_patchers.py": "9d8e5e274de46f7ffa406f9511b31bee0d99c378f124f1a68b5ac99e76642dda",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/scripts/native/count_patcher.cpp": "e16494349c9975f83c3e9beef498e6e377c46a78df99469c89a0f23c8c0bda1b",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/neuron/runtime/blt_hf/body_export.py": "16294d14497f666c278fc7b89c490eca069c0e942dac7fb3c6325ce7d1aa9740",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/neuron/runtime/blt_hf/body_train.py": "256865de650fa13d077106f1d8bbc87adee75eccd3f733b9cf3434102235f16d",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/neuron/runtime/blt_hf/model.py": "028ea6d9223dc76626f6571283681c017665df93bbadb4a9d1afa55a1c68a242",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/neuron/runtime/blt_hf/patched/modeling_blt.py": "61719aa2f0050ad4eb48eee9fbc941bd0de6f7110ccd528359cf096848302746"
+  },
+  "library": "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/threshold-0.21875/native-timing/_count_patcher_probe.cpython-311-x86_64-linux-gnu.so",
+  "library_sha256": "051c93e3511bdf376bd75cc06e78196fb9cbae744c2a659f49f3127af614c2f0",
+  "build_command": [
+    "c++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-shared",
+    "-fPIC",
+    "-I/home/itcmaster/miniconda3/envs/phdq_blt_hf/include/python3.11",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/source/scripts/native/count_patcher.cpp",
+    "-o",
+    "/home/itcmaster/projects/blt-cache/runs/ko-blt-timing-20261129-01/threshold-0.21875/native-timing/_count_patcher_probe.cpython-311-x86_64-linux-gnu.so"
+  ],
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "threads": 8,
+    "dtype": "bfloat16",
+    "attention": "osc",
+    "backend": "eager",
+    "batch": 1,
+    "beam": 1,
+    "cache": false
+  },
+  "limitations": "One body, GPU, batch 1 and beam 1; test documents are checked against the label train/validation texts only and otherwise rely on the CPT split; no pass/fail criterion or adoption decision",
+  "background": {
+    "backend_code_sha256": "2964c9c07df0c7e35ef09bf1036b28d3efc6c9e76ad4f62926705e312a4f9842",
+    "builder": {
+      "code_sha256": {
+        "cpp": "d71136e356c00468d490001c93965056c9a67cdfb2af80145ef5209235e84bef",
+        "library": "1862452d8fdc923fbebbd10bf7f6394728019fcd0c1487f4e6f229e9bf465309",
+        "python": "2964c9c07df0c7e35ef09bf1036b28d3efc6c9e76ad4f62926705e312a4f9842"
+      },
+      "name": "native_range_passes_v1",
+      "passes": 6,
+      "row_entry_order": "ascending token id",
+      "sample_modulus": 1024,
+      "threads": 22
+    },
+    "complete_source": true,
+    "completed_blocks": 2000,
+    "completed_input_rows": 28112492533,
+    "config": {
+      "alpha": 1.0,
+      "eos_id": 2,
+      "kappa": 1.0,
+      "max_context": 8,
+      "online_weight": 1.0,
+      "pad_id": 3,
+      "suffix_decay": 1.0,
+      "vocab_size": 260,
+      "window": null
+    },
+    "contexts": 1671680542,
+    "current_block_rows": 0,
+    "elapsed_seconds": 5712.734739491716,
+    "format": "phdq_count_lmdb_v1",
+    "input_rows": 28112492533,
+    "limits": {
+      "max_output_bytes": 171798691840,
+      "max_rss_bytes": 51539607552,
+      "min_free_bytes": 32212254720
+    },
+    "lmdb_version": "2.3.0",
+    "map_size_bytes": 206158430208,
+    "selected_blocks": 2000,
+    "session_elapsed_seconds": 5712.734740111977,
+    "source_blocks": 2000,
+    "source_manifest_encoding": "json_compact",
+    "source_manifest_sha256": "d1bd0b49074b0dfeb176fa69faca5b6642e35e07872e8f2e2eef1c13ec0cb620",
+    "source_report_sha256": "487f1d620ebe779f82b1bdd8e9c7c8591c21f677d2efa44c1209e5a52ef40aa3",
+    "source_utf8_bytes": 50000002259,
+    "status": "complete"
+  },
+  "cases": [
+    {
+      "source": "FineWeb2:kor_Hang",
+      "revision": "420071b0a30935b6a2112cdb71f98ec283746c437d8819b8a49c65e98e532ac0",
+      "document_id": "<urn:uuid:d8b83c46-775b-4e3c-aa64-0e5ca32ee266>",
+      "text_sha256": "088cd13f2d7a87399be50e5924a73e54abfe7a66f7bd8cd51b82e5f52086424e",
+      "split": "validation",
+      "utf8_bytes": 5571,
+      "input_length": 256,
+      "priming_length": 224,
+      "controls": {
+        "python_cpp_exact_forwards": 33,
+        "warm_fresh_exact_forwards": 33,
+        "standalone_neural_patcher_matches_model": true
+      },
+      "measurements": {
+        "patcher_prefill": {
+          "original": {
+            "samples_seconds": [
+              0.0034762173891067505,
+              0.0035016778856515884,
+              0.003512578085064888,
+              0.0035684267058968544,
+              0.003534196875989437,
+              0.0035152072086930275,
+              0.0034948866814374924,
+              0.003514377400279045,
+              0.0035028262063860893,
+              0.0035551264882087708
+            ],
+            "p50_seconds": 0.0035134777426719666,
+            "p95_seconds": 0.0035624416079372166,
+            "minimum_seconds": 0.0034762173891067505,
+            "maximum_seconds": 0.0035684267058968544,
+            "peak_cuda_allocated_bytes": 9289910272
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.02100975252687931,
+              0.02090800367295742,
+              0.020917082205414772,
+              0.02099612168967724,
+              0.02089781127870083,
+              0.02086536306887865,
+              0.020924031734466553,
+              0.02092435210943222,
+              0.020889762789011,
+              0.020849782042205334
+            ],
+            "p50_seconds": 0.020912542939186096,
+            "p95_seconds": 0.02100361865013838,
+            "minimum_seconds": 0.020849782042205334,
+            "maximum_seconds": 0.02100975252687931,
+            "peak_cuda_allocated_bytes": 9279226880
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.0035880766808986664,
+              0.0035576969385147095,
+              0.003549257293343544,
+              0.003560177981853485,
+              0.0036021871492266655,
+              0.003573828376829624,
+              0.003559987060725689,
+              0.003533937968313694,
+              0.0035505881533026695,
+              0.003538787364959717
+            ],
+            "p50_seconds": 0.003558841999620199,
+            "p95_seconds": 0.0035958374384790657,
+            "minimum_seconds": 0.003533937968313694,
+            "maximum_seconds": 0.0036021871492266655,
+            "peak_cuda_allocated_bytes": 9279226880
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 0.9872530848649437,
+              "paired_bootstrap95": [
+                0.9815865722651044,
+                0.9948606321215988
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 0.16800815438319472,
+              "paired_bootstrap95": [
+                0.16721745451476203,
+                0.16911803962894006
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 5.8762212375311655,
+              "paired_bootstrap95": [
+                5.846331952960479,
+                5.8974921469365205
+              ]
+            }
+          }
+        },
+        "patcher_incremental32": {
+          "original": {
+            "samples_seconds": [
+              0.10862177982926369,
+              0.1086389496922493,
+              0.10868590138852596,
+              0.10852041095495224,
+              0.1086369315162301,
+              0.10830548033118248,
+              0.10858100093901157,
+              0.10855837073177099,
+              0.10860095079988241,
+              0.10860657226294279
+            ],
+            "p50_seconds": 0.1086037615314126,
+            "p95_seconds": 0.10866477312520147,
+            "minimum_seconds": 0.10830548033118248,
+            "maximum_seconds": 0.10868590138852596,
+            "peak_cuda_allocated_bytes": 9289910272
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.006370301358401775,
+              0.006419613026082516,
+              0.0064044734463095665,
+              0.006427532993257046,
+              0.00636313296854496,
+              0.006397873163223267,
+              0.0063619231805205345,
+              0.006406683474779129,
+              0.006402012892067432,
+              0.006399063393473625
+            ],
+            "p50_seconds": 0.006400538142770529,
+            "p95_seconds": 0.006423969008028507,
+            "minimum_seconds": 0.0063619231805205345,
+            "maximum_seconds": 0.006427532993257046,
+            "peak_cuda_allocated_bytes": 9279226880
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.001718154177069664,
+              0.0016776733100414276,
+              0.0017079934477806091,
+              0.0017122626304626465,
+              0.0017055338248610497,
+              0.0016912342980504036,
+              0.0017110826447606087,
+              0.0016842233017086983,
+              0.0017099929973483086,
+              0.0017072828486561775
+            ],
+            "p50_seconds": 0.0017076381482183933,
+            "p95_seconds": 0.0017155029810965062,
+            "minimum_seconds": 0.0016776733100414276,
+            "maximum_seconds": 0.001718154177069664,
+            "peak_cuda_allocated_bytes": 9279226880
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 63.598814330026926,
+              "paired_bootstrap95": [
+                63.45502566835934,
+                64.22021816141313
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 16.96791099574676,
+              "paired_bootstrap95": [
+                16.9402773859886,
+                17.051278066461123
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 3.7481817500085217,
+              "paired_bootstrap95": [
+                3.725499923414523,
+                3.7875168851107603
+              ]
+            }
+          }
+        },
+        "model_total32": {
+          "original": {
+            "samples_seconds": [
+              0.49872314743697643,
+              0.4989868616685271,
+              0.4990847986191511,
+              0.49886680021882057,
+              0.4984407024458051,
+              0.4987617554143071,
+              0.49886501859873533,
+              0.49894840084016323,
+              0.4987888755276799,
+              0.49898041132837534
+            ],
+            "p50_seconds": 0.49886590940877795,
+            "p95_seconds": 0.4990407269913703,
+            "minimum_seconds": 0.4984407024458051,
+            "maximum_seconds": 0.4990847986191511,
+            "peak_cuda_allocated_bytes": 9297165312
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.4205485563725233,
+              0.4207648616284132,
+              0.4204490827396512,
+              0.42047090642154217,
+              0.4204791085794568,
+              0.42016477044671774,
+              0.4203369030728936,
+              0.4205285096541047,
+              0.42036799993366003,
+              0.42011175211519003
+            ],
+            "p50_seconds": 0.4204599945805967,
+            "p95_seconds": 0.42066752426326276,
+            "minimum_seconds": 0.42011175211519003,
+            "maximum_seconds": 0.4207648616284132,
+            "peak_cuda_allocated_bytes": 9297458688
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.3986180229112506,
+              0.39875905495136976,
+              0.3988702157512307,
+              0.39855204056948423,
+              0.39859104342758656,
+              0.39870901592075825,
+              0.3984605595469475,
+              0.39826051983982325,
+              0.3986400431022048,
+              0.39833446498960257
+            ],
+            "p50_seconds": 0.3986045331694186,
+            "p95_seconds": 0.39882019339129327,
+            "minimum_seconds": 0.39826051983982325,
+            "maximum_seconds": 0.3988702157512307,
+            "peak_cuda_allocated_bytes": 9297458688
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 1.2515309483365693,
+              "paired_bootstrap95": [
+                1.251107438468708,
+                1.2522836974531428
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 1.186476515813092,
+              "paired_bootstrap95": [
+                1.1861289687152097,
+                1.1869593909499274
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 1.054829936923695,
+              "paired_bootstrap95": [
+                1.054374986077888,
+                1.055215698619069
+              ]
+            }
+          }
+        },
+        "model_initial": {
+          "original": {
+            "samples_seconds": [
+              0.014976080507040024,
+              0.01500094123184681,
+              0.015057782642543316,
+              0.015059871599078178,
+              0.015040461905300617,
+              0.015063331462442875,
+              0.015007922425866127,
+              0.014986670576035976,
+              0.015014571137726307,
+              0.015033932402729988
+            ],
+            "p50_seconds": 0.015024251770228148,
+            "p95_seconds": 0.015061774523928761,
+            "minimum_seconds": 0.014976080507040024,
+            "maximum_seconds": 0.015063331462442875
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.03057853225618601,
+              0.030588073655962944,
+              0.03062458336353302,
+              0.030414794571697712,
+              0.03041080478578806,
+              0.03033396415412426,
+              0.03057062439620495,
+              0.030553294345736504,
+              0.03043357376009226,
+              0.03038737364113331
+            ],
+            "p50_seconds": 0.03049343405291438,
+            "p95_seconds": 0.030608153995126487,
+            "minimum_seconds": 0.03033396415412426,
+            "maximum_seconds": 0.03062458336353302
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.01527538150548935,
+              0.015190862119197845,
+              0.01525415014475584,
+              0.015291272662580013,
+              0.015237051993608475,
+              0.01531804259866476,
+              0.015204861760139465,
+              0.015066210180521011,
+              0.015128332190215588,
+              0.015152351930737495
+            ],
+            "p50_seconds": 0.01522095687687397,
+            "p95_seconds": 0.015305996127426624,
+            "minimum_seconds": 0.015066210180521011,
+            "maximum_seconds": 0.01531804259866476
+          }
+        },
+        "model_incremental32": {
+          "original": {
+            "samples_seconds": [
+              0.4837470669299364,
+              0.4839859204366803,
+              0.4840270159766078,
+              0.4838069286197424,
+              0.48340024054050446,
+              0.48369842395186424,
+              0.4838570961728692,
+              0.48396173026412725,
+              0.4837743043899536,
+              0.48394647892564535
+            ],
+            "p50_seconds": 0.4838320123963058,
+            "p95_seconds": 0.48400852298364044,
+            "minimum_seconds": 0.48340024054050446,
+            "maximum_seconds": 0.4840270159766078
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.3899700241163373,
+              0.39017678797245026,
+              0.3898244993761182,
+              0.39005611184984446,
+              0.39006830379366875,
+              0.3898308062925935,
+              0.38976627867668867,
+              0.3899752153083682,
+              0.38993442617356777,
+              0.3897243784740567
+            ],
+            "p50_seconds": 0.38995222514495254,
+            "p95_seconds": 0.39012797009199857,
+            "minimum_seconds": 0.3897243784740567,
+            "maximum_seconds": 0.39017678797245026
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.38334264140576124,
+              0.3835681928321719,
+              0.3836160656064749,
+              0.3832607679069042,
+              0.3833539914339781,
+              0.3833909733220935,
+              0.383255697786808,
+              0.38319430965930223,
+              0.3835117109119892,
+              0.38318211305886507
+            ],
+            "p50_seconds": 0.38334831641986966,
+            "p95_seconds": 0.3835945228580385,
+            "minimum_seconds": 0.38318211305886507,
+            "maximum_seconds": 0.3836160656064749
+          }
+        }
+      }
+    },
+    {
+      "source": "FineWeb2:kor_Hang",
+      "revision": "420071b0a30935b6a2112cdb71f98ec283746c437d8819b8a49c65e98e532ac0",
+      "document_id": "<urn:uuid:d8b83c46-775b-4e3c-aa64-0e5ca32ee266>",
+      "text_sha256": "088cd13f2d7a87399be50e5924a73e54abfe7a66f7bd8cd51b82e5f52086424e",
+      "split": "validation",
+      "utf8_bytes": 5571,
+      "input_length": 512,
+      "priming_length": 480,
+      "controls": {
+        "python_cpp_exact_forwards": 33,
+        "warm_fresh_exact_forwards": 33,
+        "standalone_neural_patcher_matches_model": true
+      },
+      "measurements": {
+        "patcher_prefill": {
+          "original": {
+            "samples_seconds": [
+              0.0043373797088861465,
+              0.004367968998849392,
+              0.004451999440789223,
+              0.004461940377950668,
+              0.0044465092942118645,
+              0.0043356893584132195,
+              0.004357488825917244,
+              0.004381369799375534,
+              0.004476829431951046,
+              0.004507079720497131
+            ],
+            "p50_seconds": 0.004413939546793699,
+            "p95_seconds": 0.004493467090651393,
+            "minimum_seconds": 0.0043356893584132195,
+            "maximum_seconds": 0.004507079720497131,
+            "peak_cuda_allocated_bytes": 9316066816
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.042445541359484196,
+              0.04265870153903961,
+              0.04268671106547117,
+              0.04248619172722101,
+              0.042548300698399544,
+              0.04251031018793583,
+              0.04288127180188894,
+              0.04296169150620699,
+              0.042815602384507656,
+              0.04336666315793991
+            ],
+            "p50_seconds": 0.04267270630225539,
+            "p95_seconds": 0.043184425914660096,
+            "minimum_seconds": 0.042445541359484196,
+            "maximum_seconds": 0.04336666315793991,
+            "peak_cuda_allocated_bytes": 9279233536
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.007496144622564316,
+              0.00728494580835104,
+              0.007448166608810425,
+              0.007480155676603317,
+              0.007726127281785011,
+              0.0076185064390301704,
+              0.007569235749542713,
+              0.0073949964717030525,
+              0.007386155426502228,
+              0.0075020259246230125
+            ],
+            "p50_seconds": 0.0074881501495838165,
+            "p95_seconds": 0.0076776979025453326,
+            "minimum_seconds": 0.00728494580835104,
+            "maximum_seconds": 0.007726127281785011,
+            "peak_cuda_allocated_bytes": 9279233536
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 0.5894566025814829,
+              "paired_bootstrap95": [
+                0.5763764079678569,
+                0.5995021874200992
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 0.10343706620173768,
+              "paired_bootstrap95": [
+                0.10193998416672138,
+                0.10466224787187219
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 5.698698002820776,
+              "paired_bootstrap95": [
+                5.62756034126813,
+                5.789807006445712
+              ]
+            }
+          }
+        },
+        "patcher_incremental32": {
+          "original": {
+            "samples_seconds": [
+              0.1372080845758319,
+              0.1371675245463848,
+              0.13724028505384922,
+              0.13719408493489027,
+              0.13714414462447166,
+              0.13704687543213367,
+              0.13723330479115248,
+              0.13717825524508953,
+              0.13718632608652115,
+              0.137220804579556
+            ],
+            "p50_seconds": 0.1371902055107057,
+            "p95_seconds": 0.13723714393563569,
+            "minimum_seconds": 0.13704687543213367,
+            "maximum_seconds": 0.13724028505384922,
+            "peak_cuda_allocated_bytes": 9316066816
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.007697937078773975,
+              0.007652965374290943,
+              0.00764530710875988,
+              0.007611037231981754,
+              0.007645325735211372,
+              0.007622906938195229,
+              0.00767876673489809,
+              0.007655316963791847,
+              0.007691936567425728,
+              0.007629976607859135
+            ],
+            "p50_seconds": 0.007649145554751158,
+            "p95_seconds": 0.007695236848667264,
+            "minimum_seconds": 0.007611037231981754,
+            "maximum_seconds": 0.007697937078773975,
+            "peak_cuda_allocated_bytes": 9279233536
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.002202085219323635,
+              0.0021537141874432564,
+              0.002202495001256466,
+              0.002220485359430313,
+              0.0022206055000424385,
+              0.0021899547427892685,
+              0.002195814624428749,
+              0.0021541453897953033,
+              0.002219094894826412,
+              0.002230314537882805
+            ],
+            "p50_seconds": 0.0022022901102900505,
+            "p95_seconds": 0.00222594547085464,
+            "minimum_seconds": 0.0021537141874432564,
+            "maximum_seconds": 0.002230314537882805,
+            "peak_cuda_allocated_bytes": 9279233536
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 62.29433845690621,
+              "paired_bootstrap95": [
+                61.78562914285043,
+                63.074680981618734
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 17.93536343748773,
+              "paired_bootstrap95": [
+                17.866682199288224,
+                17.98268432584184
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 3.4732688118659056,
+              "paired_bootstrap95": [
+                3.439627208471673,
+                3.5197183140808277
+              ]
+            }
+          }
+        },
+        "model_total32": {
+          "original": {
+            "samples_seconds": [
+              0.632692233659327,
+              0.6329939672723413,
+              0.6329325456172228,
+              0.6330848131328821,
+              0.6329381791874766,
+              0.6329300319775939,
+              0.6327362349256873,
+              0.6334196021780372,
+              0.6329669877886772,
+              0.6333269355818629
+            ],
+            "p50_seconds": 0.6329525834880769,
+            "p95_seconds": 0.6333779022097588,
+            "minimum_seconds": 0.632692233659327,
+            "maximum_seconds": 0.6334196021780372,
+            "peak_cuda_allocated_bytes": 9338067456
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.5694278441369534,
+              0.5695306211709976,
+              0.5698953084647655,
+              0.5696714296936989,
+              0.5693015838041902,
+              0.5697485795244575,
+              0.5697649661451578,
+              0.5699439225718379,
+              0.5698174890130758,
+              0.5694100111722946
+            ],
+            "p50_seconds": 0.5697100046090782,
+            "p95_seconds": 0.5699220462236554,
+            "minimum_seconds": 0.5693015838041902,
+            "maximum_seconds": 0.5699439225718379,
+            "peak_cuda_allocated_bytes": 9340445184
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.5296204397454858,
+              0.5289368620142341,
+              0.5293652452528477,
+              0.530038452707231,
+              0.5296612055972219,
+              0.52948416210711,
+              0.5295943478122354,
+              0.529377699829638,
+              0.52984912507236,
+              0.5299029387533665
+            ],
+            "p50_seconds": 0.5296073937788606,
+            "p95_seconds": 0.529977471427992,
+            "minimum_seconds": 0.5289368620142341,
+            "maximum_seconds": 0.530038452707231,
+            "peak_cuda_allocated_bytes": 9340445184
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 1.195135473792816,
+              "paired_bootstrap95": [
+                1.1946683159986762,
+                1.1957322768635583
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 1.1110083698150857,
+              "paired_bootstrap95": [
+                1.1107367746305705,
+                1.1115938174095477
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 1.0757213953228202,
+              "paired_bootstrap95": [
+                1.074985710227252,
+                1.0763068494367982
+              ]
+            }
+          }
+        },
+        "model_initial": {
+          "original": {
+            "samples_seconds": [
+              0.018769841641187668,
+              0.018737749196588993,
+              0.018758471123874187,
+              0.018760761246085167,
+              0.018749241717159748,
+              0.01871346216648817,
+              0.018728621304035187,
+              0.018758462741971016,
+              0.01878836192190647,
+              0.018799811601638794
+            ],
+            "p50_seconds": 0.0187584669329226,
+            "p95_seconds": 0.018794659245759248,
+            "minimum_seconds": 0.01871346216648817,
+            "maximum_seconds": 0.018799811601638794
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.05602865293622017,
+              0.05614002235233784,
+              0.05628552474081516,
+              0.056214094161987305,
+              0.05569481384009123,
+              0.056355005130171776,
+              0.05604744516313076,
+              0.0562846465036273,
+              0.056281968019902706,
+              0.05581829696893692
+            ],
+            "p50_seconds": 0.05617705825716257,
+            "p95_seconds": 0.0563237389549613,
+            "minimum_seconds": 0.05569481384009123,
+            "maximum_seconds": 0.056355005130171776
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.023157840594649315,
+              0.022837961092591286,
+              0.02304123993963003,
+              0.023441921919584274,
+              0.023262200877070427,
+              0.023189491592347622,
+              0.023055012337863445,
+              0.022759591229259968,
+              0.023083312436938286,
+              0.02307986281812191
+            ],
+            "p50_seconds": 0.023081587627530098,
+            "p95_seconds": 0.023361047450453042,
+            "minimum_seconds": 0.022759591229259968,
+            "maximum_seconds": 0.023441921919584274
+          }
+        },
+        "model_incremental32": {
+          "original": {
+            "samples_seconds": [
+              0.6139223920181394,
+              0.6142562180757523,
+              0.6141740744933486,
+              0.614324051886797,
+              0.6141889374703169,
+              0.6142165698111057,
+              0.6140076136216521,
+              0.6146611394360662,
+              0.6141786258667707,
+              0.6145271239802241
+            ],
+            "p50_seconds": 0.6142027536407113,
+            "p95_seconds": 0.6146008324809372,
+            "minimum_seconds": 0.6139223920181394,
+            "maximum_seconds": 0.6146611394360662
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.5133991912007332,
+              0.5133905988186598,
+              0.5136097837239504,
+              0.5134573355317116,
+              0.5136067699640989,
+              0.5133935743942857,
+              0.513717520982027,
+              0.5136592760682106,
+              0.5135355209931731,
+              0.5135917142033577
+            ],
+            "p50_seconds": 0.5135636175982654,
+            "p95_seconds": 0.5136913107708097,
+            "minimum_seconds": 0.5133905988186598,
+            "maximum_seconds": 0.513717520982027
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.5064625991508365,
+              0.5060989009216428,
+              0.5063240053132176,
+              0.5065965307876468,
+              0.5063990047201514,
+              0.5062946705147624,
+              0.5065393354743719,
+              0.506618108600378,
+              0.5067658126354218,
+              0.5068230759352446
+            ],
+            "p50_seconds": 0.5065009673126042,
+            "p95_seconds": 0.5067973074503243,
+            "minimum_seconds": 0.5060989009216428,
+            "maximum_seconds": 0.5068230759352446
+          }
+        }
+      }
+    },
+    {
+      "source": "FineWeb2:kor_Hang",
+      "revision": "420071b0a30935b6a2112cdb71f98ec283746c437d8819b8a49c65e98e532ac0",
+      "document_id": "<urn:uuid:d8b83c46-775b-4e3c-aa64-0e5ca32ee266>",
+      "text_sha256": "088cd13f2d7a87399be50e5924a73e54abfe7a66f7bd8cd51b82e5f52086424e",
+      "split": "validation",
+      "utf8_bytes": 5571,
+      "input_length": 1024,
+      "priming_length": 992,
+      "controls": {
+        "python_cpp_exact_forwards": 33,
+        "warm_fresh_exact_forwards": 33,
+        "standalone_neural_patcher_matches_model": true
+      },
+      "measurements": {
+        "patcher_prefill": {
+          "original": {
+            "samples_seconds": [
+              0.006483705714344978,
+              0.006564535200595856,
+              0.006592234596610069,
+              0.006853565573692322,
+              0.006645604968070984,
+              0.006590454839169979,
+              0.00649973563849926,
+              0.0065862154588103294,
+              0.006621666252613068,
+              0.006574785336852074
+            ],
+            "p50_seconds": 0.006588335148990154,
+            "p95_seconds": 0.0067599833011627196,
+            "minimum_seconds": 0.006483705714344978,
+            "maximum_seconds": 0.006853565573692322,
+            "peak_cuda_allocated_bytes": 9417137152
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.10922456998378038,
+              0.11063709389418364,
+              0.11066665407270193,
+              0.20152229350060225,
+              0.11127598583698273,
+              0.11146748531609774,
+              0.11127122491598129,
+              0.11259488947689533,
+              0.11035726312547922,
+              0.11213485710322857
+            ],
+            "p50_seconds": 0.11127360537648201,
+            "p95_seconds": 0.16150496168993406,
+            "minimum_seconds": 0.10922456998378038,
+            "maximum_seconds": 0.20152229350060225,
+            "peak_cuda_allocated_bytes": 9279244800
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.035350650548934937,
+              0.03417577873915434,
+              0.03569517191499472,
+              0.036036272533237934,
+              0.03660351410508156,
+              0.03577588219195604,
+              0.036044362001121044,
+              0.034676180221140385,
+              0.03545862156897783,
+              0.03594749141484499
+            ],
+            "p50_seconds": 0.03573552705347538,
+            "p95_seconds": 0.03635189565829933,
+            "minimum_seconds": 0.03417577873915434,
+            "maximum_seconds": 0.03660351410508156,
+            "peak_cuda_allocated_bytes": 9279244800
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 0.1843637324596118,
+              "paired_bootstrap95": [
+                0.1825317240555029,
+                0.18763266012407884
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 0.05920842707216367,
+              "paired_bootstrap95": [
+                0.05866791067903169,
+                0.05970136605260663
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 3.113808989299917,
+              "paired_bootstrap95": [
+                3.087822284445462,
+                3.173069049527751
+              ]
+            }
+          }
+        },
+        "patcher_incremental32": {
+          "original": {
+            "samples_seconds": [
+              0.20220646634697914,
+              0.20221557561308146,
+              0.20194279588758945,
+              0.2020290670916438,
+              0.20196471828967333,
+              0.20219918806105852,
+              0.20194710697978735,
+              0.20226579904556274,
+              0.20205425843596458,
+              0.2021828591823578
+            ],
+            "p50_seconds": 0.2021185588091612,
+            "p95_seconds": 0.20224319850094616,
+            "minimum_seconds": 0.20194279588758945,
+            "maximum_seconds": 0.20226579904556274,
+            "peak_cuda_allocated_bytes": 9417137152
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.010690495371818542,
+              0.010758684948086739,
+              0.011660217307507992,
+              0.010826674290001392,
+              0.010678603313863277,
+              0.010946354828774929,
+              0.011756797321140766,
+              0.010751685127615929,
+              0.010717314667999744,
+              0.010813846252858639
+            ],
+            "p50_seconds": 0.010786265600472689,
+            "p95_seconds": 0.011713336315006017,
+            "minimum_seconds": 0.010678603313863277,
+            "maximum_seconds": 0.011756797321140766,
+            "peak_cuda_allocated_bytes": 9279244800
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.00408501923084259,
+              0.003944109193980694,
+              0.004093619994819164,
+              0.004103120416402817,
+              0.004031479358673096,
+              0.003949799574911594,
+              0.004068439826369286,
+              0.003958169370889664,
+              0.004069828428328037,
+              0.004126518964767456
+            ],
+            "p50_seconds": 0.004069134127348661,
+            "p95_seconds": 0.0041159896180033686,
+            "minimum_seconds": 0.003944109193980694,
+            "maximum_seconds": 0.004126518964767456,
+            "peak_cuda_allocated_bytes": 9279244800
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 49.671146854246416,
+              "paired_bootstrap95": [
+                49.352179085339955,
+                51.08815633314604
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 18.738511204499147,
+              "paired_bootstrap95": [
+                17.964962934947174,
+                18.86028589390448
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 2.650752042794109,
+              "paired_bootstrap95": [
+                2.62845245329567,
+                2.761231687452273
+              ]
+            }
+          }
+        },
+        "model_total32": {
+          "original": {
+            "samples_seconds": [
+              0.867857369594276,
+              0.8680464597418904,
+              0.8675695238634944,
+              0.8675421364605427,
+              0.8677083868533373,
+              0.8678006241098046,
+              0.8675385098904371,
+              0.8678229609504342,
+              0.8674008036032319,
+              0.8676765076816082
+            ],
+            "p50_seconds": 0.8676924472674727,
+            "p95_seconds": 0.867961369175464,
+            "minimum_seconds": 0.8674008036032319,
+            "maximum_seconds": 0.8680464597418904,
+            "peak_cuda_allocated_bytes": 9496001024
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.8725363733246922,
+              0.8727972274646163,
+              0.87357597053051,
+              0.8734009368345141,
+              0.8716415399685502,
+              0.8739254446700215,
+              0.9633502773940563,
+              0.8731392621994019,
+              0.8734560823068023,
+              0.8721763249486685
+            ],
+            "p50_seconds": 0.873270099516958,
+            "p95_seconds": 0.9231091026682405,
+            "minimum_seconds": 0.8716415399685502,
+            "maximum_seconds": 0.9633502773940563,
+            "peak_cuda_allocated_bytes": 9505090048
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.7914234939962626,
+              0.7911855708807707,
+              0.7915787482634187,
+              0.791430676355958,
+              0.79149129986763,
+              0.7914781216531992,
+              0.7925424138084054,
+              0.7917859992012382,
+              0.792196735739708,
+              0.7925495952367783
+            ],
+            "p50_seconds": 0.7915350240655243,
+            "p95_seconds": 0.7925463635940104,
+            "minimum_seconds": 0.7911855708807707,
+            "maximum_seconds": 0.7925495952367783,
+            "peak_cuda_allocated_bytes": 9505090048
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 1.0962148494842143,
+              "paired_bootstrap95": [
+                1.0951071672435388,
+                1.09649142394294
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 0.9936129128289513,
+              "paired_bootstrap95": [
+                0.9930705981820717,
+                0.9945982063088573
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 1.103261476708411,
+              "paired_bootstrap95": [
+                1.1019043570536013,
+                1.10371829104021
+              ]
+            }
+          }
+        },
+        "model_initial": {
+          "original": {
+            "samples_seconds": [
+              0.02631480246782303,
+              0.026326732710003853,
+              0.026363683864474297,
+              0.026348392479121685,
+              0.026334264315664768,
+              0.026327233761548996,
+              0.026338393799960613,
+              0.026350474916398525,
+              0.026320314034819603,
+              0.026337724179029465
+            ],
+            "p50_seconds": 0.026335994247347116,
+            "p95_seconds": 0.026357739837840198,
+            "minimum_seconds": 0.02631480246782303,
+            "maximum_seconds": 0.026363683864474297
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.13128153048455715,
+              0.13154827151447535,
+              0.13193588610738516,
+              0.13180569652467966,
+              0.130481724627316,
+              0.13263214100152254,
+              0.22191662061959505,
+              0.13176828436553478,
+              0.1322301561012864,
+              0.13089520297944546
+            ],
+            "p50_seconds": 0.13178699044510722,
+            "p95_seconds": 0.1817386047914623,
+            "minimum_seconds": 0.130481724627316,
+            "maximum_seconds": 0.22191662061959505
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.0583888478577137,
+              0.058161417953670025,
+              0.05844215862452984,
+              0.058331300504505634,
+              0.058512681163847446,
+              0.05871030129492283,
+              0.05941928457468748,
+              0.058249552734196186,
+              0.05855189356952906,
+              0.05886474438011646
+            ],
+            "p50_seconds": 0.05847741989418864,
+            "p95_seconds": 0.05916974148713052,
+            "minimum_seconds": 0.058161417953670025,
+            "maximum_seconds": 0.05941928457468748
+          }
+        },
+        "model_incremental32": {
+          "original": {
+            "samples_seconds": [
+              0.8415425671264529,
+              0.8417197270318866,
+              0.8412058399990201,
+              0.841193743981421,
+              0.8413741225376725,
+              0.8414733903482556,
+              0.8412001160904765,
+              0.8414724860340357,
+              0.8410804895684123,
+              0.8413387835025787
+            ],
+            "p50_seconds": 0.8413564530201256,
+            "p95_seconds": 0.8416400050744415,
+            "minimum_seconds": 0.8410804895684123,
+            "maximum_seconds": 0.8417197270318866
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.7412548428401351,
+              0.741248955950141,
+              0.7416400844231248,
+              0.7415952403098345,
+              0.7411598153412342,
+              0.741293303668499,
+              0.7414336567744613,
+              0.7413709778338671,
+              0.7412259262055159,
+              0.741281121969223
+            ],
+            "p50_seconds": 0.741287212818861,
+            "p95_seconds": 0.7416199045721441,
+            "minimum_seconds": 0.7411598153412342,
+            "maximum_seconds": 0.7416400844231248
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.7330346461385489,
+              0.7330241529271007,
+              0.7331365896388888,
+              0.7330993758514524,
+              0.7329786187037826,
+              0.7327678203582764,
+              0.7331231292337179,
+              0.733536446467042,
+              0.7336448421701789,
+              0.7336848508566618
+            ],
+            "p50_seconds": 0.7331112525425851,
+            "p95_seconds": 0.7336668469477445,
+            "minimum_seconds": 0.7327678203582764,
+            "maximum_seconds": 0.7336848508566618
+          }
+        }
+      }
+    },
+    {
+      "source": "FineWeb2:kor_Hang",
+      "revision": "420071b0a30935b6a2112cdb71f98ec283746c437d8819b8a49c65e98e532ac0",
+      "document_id": "<urn:uuid:d8b83c46-775b-4e3c-aa64-0e5ca32ee266>",
+      "text_sha256": "088cd13f2d7a87399be50e5924a73e54abfe7a66f7bd8cd51b82e5f52086424e",
+      "split": "validation",
+      "utf8_bytes": 5571,
+      "input_length": 2048,
+      "priming_length": 2016,
+      "controls": {
+        "python_cpp_exact_forwards": 33,
+        "warm_fresh_exact_forwards": 33,
+        "standalone_neural_patcher_matches_model": true
+      },
+      "measurements": {
+        "patcher_prefill": {
+          "original": {
+            "samples_seconds": [
+              0.022389627061784267,
+              0.02239761594682932,
+              0.022455977275967598,
+              0.02250821702182293,
+              0.022457856684923172,
+              0.022386807017028332,
+              0.022332397289574146,
+              0.02241053618490696,
+              0.02254620660096407,
+              0.022451456636190414
+            ],
+            "p50_seconds": 0.022430996410548687,
+            "p95_seconds": 0.022529111290350557,
+            "minimum_seconds": 0.022332397289574146,
+            "maximum_seconds": 0.02254620660096407,
+            "peak_cuda_allocated_bytes": 9810379264
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.2249425072222948,
+              0.22568604070693254,
+              0.22662959154695272,
+              0.22868676856160164,
+              0.22377231530845165,
+              0.22778865601867437,
+              0.22724219504743814,
+              0.32240481674671173,
+              0.22711539641022682,
+              0.22750811651349068
+            ],
+            "p50_seconds": 0.22717879572883248,
+            "p95_seconds": 0.2802316950634121,
+            "minimum_seconds": 0.22377231530845165,
+            "maximum_seconds": 0.32240481674671173,
+            "peak_cuda_allocated_bytes": 9279265280
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.07137859147042036,
+              0.0697717759758234,
+              0.07173278089612722,
+              0.07172081060707569,
+              0.07222084142267704,
+              0.07237173337489367,
+              0.07201822195202112,
+              0.06950652599334717,
+              0.07359619624912739,
+              0.07272622548043728
+            ],
+            "p50_seconds": 0.07187550142407417,
+            "p95_seconds": 0.07320470940321684,
+            "minimum_seconds": 0.06950652599334717,
+            "maximum_seconds": 0.07359619624912739,
+            "peak_cuda_allocated_bytes": 9279265280
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 0.31208125113733937,
+              "paired_bootstrap95": [
+                0.3095694274698731,
+                0.31677329146537087
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 0.09873719216877531,
+              "paired_bootstrap95": [
+                0.09833712536373729,
+                0.09943483557078353
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 3.160726412028071,
+              "paired_bootstrap95": [
+                3.130511251873238,
+                3.210730358901831
+              ]
+            }
+          }
+        },
+        "patcher_incremental32": {
+          "original": {
+            "samples_seconds": [
+              0.7144306134432554,
+              0.7140007754787803,
+              0.7142073903232813,
+              0.7144909538328648,
+              0.7143212482333183,
+              0.7141858609393239,
+              0.7143843537196517,
+              0.7145982971414924,
+              0.7142673898488283,
+              0.7143541444092989
+            ],
+            "p50_seconds": 0.7143376963213086,
+            "p95_seconds": 0.71454999265261,
+            "minimum_seconds": 0.7140007754787803,
+            "maximum_seconds": 0.7145982971414924,
+            "peak_cuda_allocated_bytes": 9810379264
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.01412932574748993,
+              0.014191466383635998,
+              0.014394287019968033,
+              0.014242966659367085,
+              0.014127836562693119,
+              0.014194156043231487,
+              0.01422765664756298,
+              0.01416239608079195,
+              0.01426415704190731,
+              0.014301557093858719
+            ],
+            "p50_seconds": 0.014210906345397234,
+            "p95_seconds": 0.014352558553218842,
+            "minimum_seconds": 0.014127836562693119,
+            "maximum_seconds": 0.014394287019968033,
+            "peak_cuda_allocated_bytes": 9279265280
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.005693813785910606,
+              0.005463814362883568,
+              0.005598125047981739,
+              0.005745274946093559,
+              0.005690944381058216,
+              0.00553466472774744,
+              0.005824624560773373,
+              0.005478953942656517,
+              0.005741124972701073,
+              0.005850965157151222
+            ],
+            "p50_seconds": 0.005692379083484411,
+            "p95_seconds": 0.00583911188878119,
+            "minimum_seconds": 0.005463814362883568,
+            "maximum_seconds": 0.005850965157151222,
+            "peak_cuda_allocated_bytes": 9279265280
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 125.49018360246824,
+              "paired_bootstrap95": [
+                123.52924336494793,
+                129.07599901124067
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 50.26686398173859,
+              "paired_bootstrap95": [
+                50.07217657430892,
+                50.44773353056145
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 2.496479264114377,
+              "paired_bootstrap95": [
+                2.4620726655255116,
+                2.56557916172822
+              ]
+            }
+          }
+        },
+        "model_total32": {
+          "original": {
+            "samples_seconds": [
+              2.242185696028173,
+              2.2421999759972095,
+              2.242649093270302,
+              2.242680460214615,
+              2.2445204611867666,
+              2.2450481727719307,
+              2.2453867699950933,
+              2.2447480726987123,
+              2.244711883366108,
+              2.245030965656042
+            ],
+            "p50_seconds": 2.2446161722764373,
+            "p95_seconds": 2.2452344012446703,
+            "minimum_seconds": 2.242185696028173,
+            "maximum_seconds": 2.2453867699950933,
+            "peak_cuda_allocated_bytes": 10087091712
+          },
+          "count_python": {
+            "samples_seconds": [
+              2.1695717023685575,
+              2.169732356444001,
+              2.1731880316510797,
+              2.1714696241542697,
+              2.1685282131657004,
+              2.2662253715097904,
+              2.1704307654872537,
+              2.1709797866642475,
+              2.172983174212277,
+              2.1718184240162373
+            ],
+            "p50_seconds": 2.1712247054092586,
+            "p95_seconds": 2.2243585685733707,
+            "minimum_seconds": 2.1685282131657004,
+            "maximum_seconds": 2.2662253715097904,
+            "peak_cuda_allocated_bytes": 10116785152
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              2.003158581443131,
+              2.003404206596315,
+              2.0048590637743473,
+              2.0065858298912644,
+              2.0066537177190185,
+              2.008671102114022,
+              2.008950882591307,
+              2.0067935585975647,
+              2.0076345317065716,
+              2.0072335489094257
+            ],
+            "p50_seconds": 2.0067236381582916,
+            "p95_seconds": 2.0088249813765287,
+            "minimum_seconds": 2.003158581443131,
+            "maximum_seconds": 2.008950882591307,
+            "peak_cuda_allocated_bytes": 10116785152
+          },
+          "ratios": {
+            "original_over_count_cpp": {
+              "median_ratio": 1.1185477310350898,
+              "paired_bootstrap95": [
+                1.117659871213256,
+                1.1186068556102349
+              ]
+            },
+            "original_over_count_python": {
+              "median_ratio": 1.0338018753583338,
+              "paired_bootstrap95": [
+                1.0324906349271898,
+                1.0343790774030637
+              ]
+            },
+            "count_python_over_count_cpp": {
+              "median_ratio": 1.0819749486790025,
+              "paired_bootstrap95": [
+                1.0811724807120833,
+                1.0830630843758975
+              ]
+            }
+          }
+        },
+        "model_initial": {
+          "original": {
+            "samples_seconds": [
+              0.0679097818210721,
+              0.06798541359603405,
+              0.06794082652777433,
+              0.06798641942441463,
+              0.06795455981045961,
+              0.0680255014449358,
+              0.06801785342395306,
+              0.06802940461784601,
+              0.06797256600111723,
+              0.06802764907479286
+            ],
+            "p50_seconds": 0.06798591651022434,
+            "p95_seconds": 0.0680286146234721,
+            "minimum_seconds": 0.0679097818210721,
+            "maximum_seconds": 0.06802940461784601
+          },
+          "count_python": {
+            "samples_seconds": [
+              0.28801033459603786,
+              0.2881976244971156,
+              0.29101218935102224,
+              0.28939979057759047,
+              0.28573472518473864,
+              0.3825408136472106,
+              0.28629153314977884,
+              0.2861359529197216,
+              0.2886791471391916,
+              0.2877148361876607
+            ],
+            "p50_seconds": 0.28810397954657674,
+            "p95_seconds": 0.34135293271392575,
+            "minimum_seconds": 0.28573472518473864,
+            "maximum_seconds": 0.3825408136472106
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              0.13222161680459976,
+              0.1316752377897501,
+              0.13306124228984118,
+              0.13429197017103434,
+              0.13313270080834627,
+              0.13368121813982725,
+              0.13411337230354548,
+              0.13235365971922874,
+              0.13339252397418022,
+              0.13297428749501705
+            ],
+            "p50_seconds": 0.13309697154909372,
+            "p95_seconds": 0.13421160113066435,
+            "minimum_seconds": 0.1316752377897501,
+            "maximum_seconds": 0.13429197017103434
+          }
+        },
+        "model_incremental32": {
+          "original": {
+            "samples_seconds": [
+              2.174275914207101,
+              2.1742145624011755,
+              2.1747082667425275,
+              2.1746940407902002,
+              2.176565901376307,
+              2.177022671326995,
+              2.1773689165711403,
+              2.1767186680808663,
+              2.1767393173649907,
+              2.1770033165812492
+            ],
+            "p50_seconds": 2.1766422847285867,
+            "p95_seconds": 2.177213106211275,
+            "minimum_seconds": 2.1742145624011755,
+            "maximum_seconds": 2.1773689165711403
+          },
+          "count_python": {
+            "samples_seconds": [
+              1.8815613677725196,
+              1.8815347319468856,
+              1.8821758423000574,
+              1.8820698335766792,
+              1.8827934879809618,
+              1.8836845578625798,
+              1.8841392323374748,
+              1.884843833744526,
+              1.8843040270730853,
+              1.8841035878285766
+            ],
+            "p50_seconds": 1.8832390229217708,
+            "p95_seconds": 1.8846009207423777,
+            "minimum_seconds": 1.8815347319468856,
+            "maximum_seconds": 1.884843833744526
+          },
+          "count_cpp": {
+            "samples_seconds": [
+              1.8709369646385312,
+              1.8717289688065648,
+              1.8717978214845061,
+              1.87229385972023,
+              1.8735210169106722,
+              1.8749898839741945,
+              1.8748375102877617,
+              1.874439898878336,
+              1.8742420077323914,
+              1.8742592614144087
+            ],
+            "p50_seconds": 1.8738815123215318,
+            "p95_seconds": 1.8749213158152997,
+            "minimum_seconds": 1.8709369646385312,
+            "maximum_seconds": 1.8749898839741945
+          }
+        }
+      }
+    }
+  ],
+  "protocol": {
+    "inputs": "For each length, the first validation document whose first chunk has that many IDs (BOS included)",
+    "kinds": {
+      "patcher_prefill": "Patcher alone on the whole input",
+      "patcher_incremental32": "Patcher alone on 32 growing prefixes after an untimed priming call (count state reused)",
+      "model_total32": "Full model: initial prefix forward plus 32 growing-prefix forwards, last logits only"
+    },
+    "warmups": 3,
+    "repeats": 10,
+    "order": "Rotate the three modes each repetition and reverse on odd repetitions",
+    "cache": "Separate 4096-entry LRU per count backend; equal hit/miss workloads required; model cache disabled",
+    "excluded": "Loading, native build, resets, controls, sampling and decoding"
+  },
+  "finished_at_utc": "2026-11-29T11:15:10.053148+00:00",
+  "peak_host_rss_bytes": 10148638720
+}
