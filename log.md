@@ -5773,3 +5773,10 @@
   - 교사 경계 120,405개 중 문자 내부 위치가 약 60,400개(약 50%)이고 한글 둘째 바이트만 약 47,600개(약 40%)다. 평균 길이를 맞춘 0.3125에서 count 패처는 교사보다 문자 내부 비율이 높고(0.270 대 0.213), 공백 뒤·한글 첫 바이트 비율이 낮다(0.411 대 0.632, 0.178 대 0.294).
   - 교사 엔트로피 평균(nats): 한글 둘째 바이트 0.937, 셋째 0.308, 첫 바이트 0.733, 공백 뒤 1.231.
 - 결과 파일: evidence/korean_t14_boundary_diagnostics_20261129.json. T14 적합·라벨·LMDB·준비·build 보고서도 evidence/korean_t14_*_20261128.json으로 보존했다(fit 3772f0eb…, labels 6c2d8bf1…, build 487f1d62…).
+- 커밋·push: 063ffeb [T14][mac] Add Korean boundary diagnostics, timing options and T14 itcerdo evidence.
+
+## 2026-11-29 KST / T14 BLT 비교 threshold 결정(사용자)
+
+- 사용자 결정: BLT 비교(C 본체 BPB)는 count threshold 0.21875(F1 선택)와 0.3125(validation 평균 패치 길이 일치)를 모두 쓴다.
+- scripts/run_korean_blt_comparison.sh를 threshold마다 run/threshold-<값>/에 quality를 실행하도록 바꿨다(기본 STAGES=quality, THRESHOLDS="0.21875 0.3125"). 속도는 본체와 무관해 2026-11-29 공개 본체로 이미 쟀으므로 기본에서 뺐고, 필요하면 STAGES로 다시 넣을 수 있다.
+- 남은 순서(C 의존): C 마지막 job 종료 → Neuron 코드 갱신(이 전에는 금지) → 본체 export(15절)·전송, C 연장 run 제출(13-6) → itcerdo에서 두 threshold quality.
